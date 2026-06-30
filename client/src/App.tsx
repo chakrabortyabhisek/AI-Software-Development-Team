@@ -41,7 +41,8 @@ function App() {
     setResults(initialResults);
     setActiveIndex(0);
 
-    const eventSource = new EventSource(`/api/pipeline?idea=${encodeURIComponent(idea)}`);
+    const apiBase = import.meta.env.VITE_API_URL || '';
+    const eventSource = new EventSource(`${apiBase}/api/pipeline?idea=${encodeURIComponent(idea)}`);
 
     eventSource.onmessage = (event) => {
       const message = JSON.parse(event.data);
