@@ -1,0 +1,11 @@
+{
+  "name": "ai-software-development-team",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n client,server -c blue,green \"npm --prefix client run dev -- --host 127.0.0.1\" \"npm --prefix server run dev\"",
+    "build": "npm --prefix client run build && npm --prefix server run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
