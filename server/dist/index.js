@@ -8,6 +8,7 @@ app.use(cors());
 app.use(express.json());
 app.get('/api/pipeline', pipelineHandler);
 const port = Number(process.env.PORT) || 4000;
-app.listen(port, '127.0.0.1', () => {
-    console.log(`Server listening on http://127.0.0.1:${port}`);
+const host = process.env.HOST || '0.0.0.0';
+app.listen(port, host, () => {
+    console.log(`Server listening on http://${host}:${port}`);
 });
